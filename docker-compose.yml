@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: expense-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: expense_tracker
+      MYSQL_USER: expense_user
+      MYSQL_PASSWORD: expense123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "expense_user", "--password=expense123"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  app:
+    build: .
+    container_name: expense-app
+    environment:
+      DB_HOST: mysql
+      DB_USER: expense_user
+      DB_PASSWORD: expense123
+      DB_NAME: expense_tracker
+    depends_on:
+      mysql:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+
+volumes:
+  mysql_data:
