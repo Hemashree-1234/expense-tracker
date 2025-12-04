@@ -95,7 +95,7 @@ python app.py
 
 **2. Clone the repository**
 ```bash
-git clone https://github.com/YOUR_USERNAME/expense-tracker.git
+git clone https://github.com/Hemashree-1234/expense-tracker.git
 cd expense-tracker
 ```
 

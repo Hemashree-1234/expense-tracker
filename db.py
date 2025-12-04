@@ -1,4 +1,4 @@
-# db.py
+
 import mysql.connector
 from config import DB_CONFIG
 
@@ -6,8 +6,8 @@ def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
 
 def init_db():
-    conn = get_connection()
-    cur = conn.cursor()
+    conn=get_connection()
+    cur=conn.cursor()
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS categories (
@@ -44,8 +44,8 @@ def init_db():
     conn.close()
 
 def seed_default_categories():
-    conn = get_connection()
-    cur = conn.cursor()
+    conn=get_connection()
+    cur=conn.cursor()
 
     defaults = ["Food", "Transport", "Entertainment", "Bills", "Groceries"]
 

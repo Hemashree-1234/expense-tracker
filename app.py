@@ -19,15 +19,15 @@ def main_menu():
 
         choice = input("Choose: ")
 
-        if choice == "1":
+        if choice=="1":
             add_expense_menu()
-        elif choice == "2":
+        elif choice=="2":
             set_budget_menu()
-        elif choice == "3":
+        elif choice=="3":
             month_total_menu()
-        elif choice == "4":
+        elif choice=="4":
             category_report_menu()
-        elif choice == "5":
+        elif choice=="5":
             print("Goodbye!")
             break
         else:
@@ -35,9 +35,9 @@ def main_menu():
 
 
 def add_expense_menu():
-    amt = float(input("Amount: "))
-    cat = input("Category: ")
-    date_str = input("Date (YYYY-MM-DD or leave blank): ")
+    amt=float(input("Amount: "))
+    cat=input("Category: ")
+    date_str=input("Date (YYYY-MM-DD or leave blank): ")
 
     date_val = (
         datetime.strptime(date_str, "%Y-%m-%d").date()
@@ -45,9 +45,9 @@ def add_expense_menu():
         else None
     )
 
-    desc = input("Description: ")
+    desc=input("Description: ")
 
-    alerts = add_expense(amt, cat, date_val, desc)
+    alerts=add_expense(amt, cat, date_val, desc)
     print("Expense added!")
 
     for a in alerts:
@@ -55,31 +55,31 @@ def add_expense_menu():
 
 
 def set_budget_menu():
-    cat = input("Category: ")
-    year = int(input("Year: "))
-    month = int(input("Month (1-12, or 0 for default): "))
-    amt = float(input("Budget Amount: "))
-    threshold = input("Alert threshold (0.1 for 10%, blank for none): ")
+    cat=input("Category: ")
+    year=int(input("Year: "))
+    month=int(input("Month (1-12, or 0 for default): "))
+    amt=float(input("Budget Amount: "))
+    threshold=input("Alert threshold (0.1 for 10%, blank for none): ")
 
-    threshold = float(threshold) if threshold.strip() else None
+    threshold=float(threshold) if threshold.strip() else None
 
     set_budget(cat, year, month, amt, threshold)
     print("Budget saved.")
 
 
 def month_total_menu():
-    year = int(input("Year: "))
-    month = int(input("Month: "))
+    year=int(input("Year: "))
+    month=int(input("Month: "))
 
-    total = get_monthly_total(year, month)
+    total=get_monthly_total(year, month)
     print(f"Total spending = {total}")
 
 
 def category_report_menu():
-    year = int(input("Year: "))
-    month = int(input("Month: "))
+    year=int(input("Year: "))
+    month=int(input("Month: "))
 
-    report = get_category_report(year, month)
+    report=get_category_report(year, month)
 
     print("\n-- Spending vs Budget --")
     for r in report:
